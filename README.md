@@ -60,3 +60,7 @@ python3 -m unittest discover -s tests -v
 ```
 
 The browser app and source code use Python's standard library. The native bundle adds the pinned pywebview, PyObjC, and PyInstaller dependencies listed in `requirements-desktop.lock.txt`; their license texts are collected into the app. The native wrapper is for macOS only. Other operating systems are not tested.
+
+## Keep macOS permissions across local builds
+
+To reuse a signing identity, save its 40-character certificate SHA-1 fingerprint in `~/.config/macos-app-signing/io.github.gmperkinsmba.workflow-ledger`. Use a code-signing identity in your Mac keychain. Keep the private key in Keychain. Run the usual build command. The first change of identity can require new privacy approvals. If the configured signature fails verification, the build stops.
